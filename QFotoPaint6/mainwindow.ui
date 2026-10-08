@@ -245,7 +245,7 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_5">
     <property name="geometry">
      <rect>
-      <x>170</x>
+      <x>180</x>
       <y>0</y>
       <width>41</width>
       <height>41</height>
@@ -274,7 +274,7 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_6">
     <property name="geometry">
      <rect>
-      <x>290</x>
+      <x>330</x>
       <y>0</y>
       <width>41</width>
       <height>41</height>
@@ -319,9 +319,9 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_7">
     <property name="geometry">
      <rect>
-      <x>220</x>
+      <x>230</x>
       <y>0</y>
-      <width>31</width>
+      <width>41</width>
       <height>41</height>
      </rect>
     </property>
@@ -342,9 +342,9 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_8">
     <property name="geometry">
      <rect>
-      <x>260</x>
+      <x>280</x>
       <y>0</y>
-      <width>24</width>
+      <width>41</width>
       <height>41</height>
      </rect>
     </property>
