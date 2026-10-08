@@ -274,7 +274,7 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_6">
     <property name="geometry">
      <rect>
-      <x>260</x>
+      <x>290</x>
       <y>0</y>
       <width>41</width>
       <height>41</height>
@@ -339,6 +339,29 @@ p, li { white-space: pre-wrap; }
      <bool>true</bool>
     </property>
    </widget>
+   <widget class="QToolButton" name="toolButton_8">
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>0</y>
+      <width>24</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>...</string>
+    </property>
+    <property name="icon">
+     <iconset resource="recursos.qrc">
+      <normaloff>:/imagenes/elipse.png</normaloff>:/imagenes/elipse.png</iconset>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="autoExclusive">
+     <bool>true</bool>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">
@@ -373,8 +396,18 @@ p, li { white-space: pre-wrap; }
      <addaction name="actionColor_del_pincel"/>
      <addaction name="actionPreguntar_si_guardar"/>
     </widget>
+    <widget class="QMenu" name="menuVer_histograma">
+     <property name="title">
+      <string>Ver histograma</string>
+     </property>
+     <addaction name="actionGrises"/>
+     <addaction name="actionRojo"/>
+     <addaction name="actionVerde"/>
+     <addaction name="actionAzul"/>
+    </widget>
     <addaction name="actionSeleccionar_todo"/>
     <addaction name="separator"/>
+    <addaction name="menuVer_histograma"/>
     <addaction name="menuOpciones"/>
    </widget>
    <widget class="QMenu" name="menuHerramientas">
@@ -384,6 +417,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="actionPunto"/>
     <addaction name="actionLinea"/>
     <addaction name="actionRect_ngulo"/>
+    <addaction name="actionElipse"/>
     <addaction name="actionSeleccionar"/>
    </widget>
    <widget class="QMenu" name="menuTransformar">
@@ -586,6 +620,31 @@ p, li { white-space: pre-wrap; }
   <action name="actionMediana">
    <property name="text">
     <string>Mediana...</string>
+   </property>
+  </action>
+  <action name="actionElipse">
+   <property name="text">
+    <string>Elipse</string>
+   </property>
+  </action>
+  <action name="actionRojo">
+   <property name="text">
+    <string>Rojo</string>
+   </property>
+  </action>
+  <action name="actionGrises">
+   <property name="text">
+    <string>Grises</string>
+   </property>
+  </action>
+  <action name="actionVerde">
+   <property name="text">
+    <string>Verde</string>
+   </property>
+  </action>
+  <action name="actionAzul">
+   <property name="text">
+    <string>Azul</string>
    </property>
   </action>
  </widget>

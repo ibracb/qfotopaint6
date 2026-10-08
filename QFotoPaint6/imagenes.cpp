@@ -255,14 +255,34 @@ void cb_punto (int factual, int x, int y)
     if (difum_pincel==0)
         circle(im, Point(x, y), radio_pincel, color_pincel, -1, LINE_AA);
     else {
-        Mat res(im.size(), im.type(), color_pincel);
-        Mat cop(im.size(), im.type(), CV_RGB(0,0,0));
-        circle(cop, Point(x, y), radio_pincel, CV_RGB(255,255,255), -1, LINE_AA);
+        int tam = radio_pincel + difum_pincel;
+        Rect roi(x - tam, y - tam, 2 * tam + 1, 2 * tam + 1);
+        int posx = tam, posy = tam;
+        if(roi.x < 0){
+            roi.width += roi.x;
+            posx += roi.x;
+            roi.x = 0;
+        }
+        if(roi.y < 0){
+            roi.height += roi.y;
+            posy += roi.y;
+            roi.y = 0;
+        }
+        if(roi.x + roi.width > im.cols){
+            roi.width = im.cols - roi.x;
+        }
+        if(roi.y + roi.height > im.rows){
+            roi.height = im.rows - roi.y;
+        }
+        Mat trozo = im(roi);
+        Mat res(roi.size(), im.type(), color_pincel);
+        Mat cop(roi.size(), im.type(), CV_RGB(0,0,0));
+        circle(cop, Point(posx, posy), radio_pincel, CV_RGB(255,255,255), -1, LINE_AA);
         blur(cop, cop, Size(difum_pincel*2+1, difum_pincel*2+1));
         multiply(res, cop, res, 1.0/255.0);
         bitwise_not(cop, cop);
-        multiply(im, cop, im, 1.0/255.0);
-        im= res + im;
+        multiply(trozo, cop, trozo, 1.0/255.0);
+        trozo = res + trozo;
     }
     imshow(foto[factual].nombre, im);
     foto[factual].modificada= true;
@@ -312,6 +332,27 @@ void cb_rectangulo (int factual, int x, int y)
 
 //---------------------------------------------------------------------------
 
+void cb_elipse (int factual, int x, int y)
+{
+    Mat im= foto[factual].img;  // Ojo: esto no es una copia, sino a la misma imagen
+    if (difum_pincel==0)
+       ellipse(im, Point(downx, downy), Size(abs(x - downx), abs(y - downy)), 0, 0, 360, color_pincel, radio_pincel*2-1);
+    else {
+        Mat res(im.size(), im.type(), color_pincel);
+        Mat cop(im.size(), im.type(), CV_RGB(0,0,0));
+        ellipse(cop, Point(downx, downy), Size(abs(x - downx), abs(y - downy)), 0, 0, 360, CV_RGB(255, 255, 255), radio_pincel*2-1);
+        blur(cop, cop, Size(difum_pincel*2+1, difum_pincel*2+1));
+        multiply(res, cop, res, 1.0/255.0);
+        bitwise_not(cop, cop);
+        multiply(im, cop, im, 1.0/255.0);
+        im= res + im;
+    }
+    imshow(foto[factual].nombre, im);
+    foto[factual].modificada= true;
+}
+
+//---------------------------------------------------------------------------
+
 void cb_ver_linea (int factual, int x, int y)
 {
     Mat res= foto[factual].img.clone();
@@ -325,6 +366,15 @@ void cb_ver_rectangulo (int factual, int x, int y)
 {
     Mat res= foto[factual].img.clone();
     rectangle(res, Point(downx, downy), Point(x,y), color_pincel, radio_pincel*2-1);
+    imshow(foto[factual].nombre, res);
+}
+
+//---------------------------------------------------------------------------
+
+void cb_ver_elipse (int factual, int x, int y)
+{
+    Mat res= foto[factual].img.clone();
+    ellipse(res, Point(downx, downy), Size(abs(x - downx), abs(y - downy)), 0, 0, 360, color_pincel, radio_pincel*2-1);
     imshow(foto[factual].nombre, res);
 }
 
@@ -427,7 +477,17 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
             ninguna_accion(factual, x, y);
         break;
 
-        // 2.4. Herramienta SELECCION
+        // 2.4. Herramienta ELIPSE
+    case HER_ELIPSE:
+        if (event==EVENT_LBUTTONUP)
+            cb_elipse(factual, x, y);
+        else if (event==EVENT_MOUSEMOVE && flags==EVENT_FLAG_LBUTTON)
+            cb_ver_elipse(factual, x, y);
+        else
+            ninguna_accion(factual, x, y);
+        break;
+
+        // 2.5. Herramienta SELECCION
     case HER_SELECCION:
         if (event==EVENT_LBUTTONUP)
             cb_seleccionar(factual, x, y);
@@ -545,6 +605,45 @@ void media_ponderada (int nf1, int nf2, int nueva, double peso)
     resize(foto[nf2].img, cop, img.size());
     addWeighted(img, peso, cop, 1.0-peso, 0, img);
     crear_nueva(nueva, img);
+}
+
+//---------------------------------------------------------------------------
+
+void ver_histograma(int nfoto, int canal, int nres){
+    QImage imq= QImage(":/imagenes/histbase.png");
+    Mat histograma(imq.height(),imq.width(),CV_8UC4,imq.scanLine(0));
+    cvtColor(histograma, histograma, COLOR_RGBA2RGB);
+
+    //namedWindow("Imagen", WINDOW_NORMAL);
+    //imshow("Imagen", img);
+
+    Mat gris;
+    Mat hist;
+    cvtColor(foto[nfoto].img, gris, COLOR_BGR2GRAY); // Conversión a gris
+    int canales[1]= {0};
+    int bins[1]= {256};
+    float rango[2]= {0, 256};
+    const float *rangos[]= {rango};
+    if(canal == 3){
+        calcHist(&gris, 1, canales, noArray(), hist, 1, bins, rangos);
+    }
+    else{
+        calcHist(&foto[nfoto].img, 1, &canal, noArray(), hist, 1, bins, rangos);
+    }
+    calcHist(&gris, 1, canales, noArray(), hist, 1, bins, rangos);
+    double vmin, vmax;
+    minMaxLoc(hist, &vmin, &vmax);
+    for (int i= 0; i<256; i++){
+        rectangle(histograma,
+                  Point(3 + i * 391 / 256, 185),
+                  Point(3 + (i + 1) * 391 / 256, 185 - hist.at<float>(i) * 182 / vmax),
+                  CV_RGB(
+                    canal==2?255:0,
+                    canal==1?255:0,
+                    canal==0?255:0), -1);
+    }
+    crear_nueva(nres, histograma);
+        // qDebug("Celda %d: %g", i, hist.at<float>(i));
 }
 
 //---------------------------------------------------------------------------

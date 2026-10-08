@@ -337,3 +337,48 @@ void MainWindow::on_actionMediana_triggered()
     }
 }
 
+
+void MainWindow::on_toolButton_8_clicked()
+{
+    herr_actual = HER_ELIPSE;
+}
+
+
+void MainWindow::on_actionElipse_triggered()
+{
+    herr_actual = HER_ELIPSE;
+    ui->toolButton_8->setChecked(true);
+}
+
+
+void MainWindow::on_actionGrises_triggered()
+{
+    if(foto_activa() != -1){
+        ver_histograma(foto_activa(), 3, primera_libre());
+    }
+}
+
+
+void MainWindow::on_actionRojo_triggered()
+{
+    if(foto_activa() != -1){
+        ver_histograma(foto_activa(), 2, primera_libre());
+    }
+}
+
+
+void MainWindow::on_actionVerde_triggered()
+{
+    if(foto_activa() != -1){
+        ver_histograma(foto_activa(), 1, primera_libre());
+    }
+}
+
+
+void MainWindow::on_actionAzul_triggered()
+{
+    if(foto_activa() != -1){
+        ver_histograma(foto_activa(), 0, primera_libre());
+    }
+}
+
