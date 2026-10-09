@@ -630,7 +630,6 @@ void ver_histograma(int nfoto, int canal, int nres){
     else{
         calcHist(&foto[nfoto].img, 1, &canal, noArray(), hist, 1, bins, rangos);
     }
-    calcHist(&gris, 1, canales, noArray(), hist, 1, bins, rangos);
     double vmin, vmax;
     minMaxLoc(hist, &vmin, &vmax);
     for (int i= 0; i<256; i++){
