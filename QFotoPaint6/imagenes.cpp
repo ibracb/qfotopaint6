@@ -647,6 +647,53 @@ void ver_histograma(int nfoto, int canal, int nres){
 
 //---------------------------------------------------------------------------
 
+void copiar_a_nueva(int nfoto, int nres){
+    Mat nueva = foto[nfoto].img(foto[nfoto].roi).clone();
+    crear_nueva(nres, nueva);
+}
+
+//---------------------------------------------------------------------------
+
+void ver_ajuste_lineal(int nfoto, double pmin, double pmax, bool guardar){
+    Mat gris, hist;
+    cvtColor(foto[nfoto].img, gris, COLOR_BGR2GRAY);
+
+    int canales[1]= {0};
+    int bins[1]= {256};
+    float rango[2]= {0, 256};
+    const float *rangos[]= {rango};
+    calcHist(&gris, 1, canales, noArray(), hist, 1, bins, rangos);
+
+    normalize(hist, hist, 100, 0, NORM_L1);
+
+    int m, M;
+    double acum;
+    for(m = 0, acum = 0; m < 256 && acum < pmin; m++){
+        acum += hist.at<float>(m);
+    }
+    for(M = 255, acum = 0; M >= 0 && acum < pmax; M--){
+        acum += hist.at<float>(M);
+    }
+
+    if(M <= m){
+        M = m + 1;
+    }
+
+    double alfa = 255.0 / (M - m);
+    double beta = -m * 255.0 / (M - m);
+
+    Mat res;
+    foto[nfoto].img.convertTo(res, CV_8UC3, alfa, beta);
+
+    imshow(foto[nfoto].nombre, res);
+    if(guardar){
+        res.copyTo(foto[nfoto].img);
+        foto[nfoto].modificada = true;
+    }
+}
+
+//---------------------------------------------------------------------------
+
 string Lt1(string cadena)
 {
     QString temp= QString::fromUtf8(cadena.c_str());

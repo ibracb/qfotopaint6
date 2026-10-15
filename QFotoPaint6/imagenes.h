@@ -162,7 +162,14 @@ void media_ponderada (int nf1, int nf2, int nueva, double peso);
 void ver_histograma(int nfoto, int canal, int nres);
 // Calcula el histograma de nfoto, del canal dado y guarda el resultado en nres
 
+void copiar_a_nueva(int nfoto, int nres);
+// Copiar el ROI de nfoto a una imagen nueva en nres
+
 string Lt1(string cadena);
 // Convertir una cadena de UTF8 a Latin1
+
+void ver_ajuste_lineal(int nfoto, double pmin, double pmax, bool guardar=false);
+// Operación de ajuste lineal del histograma
+// con percentiles pmin y pmax
 
 #endif // IMAGENES_H
