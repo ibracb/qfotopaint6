@@ -274,7 +274,7 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_6">
     <property name="geometry">
      <rect>
-      <x>330</x>
+      <x>380</x>
       <y>0</y>
       <width>41</width>
       <height>41</height>
@@ -319,7 +319,7 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_7">
     <property name="geometry">
      <rect>
-      <x>230</x>
+      <x>280</x>
       <y>0</y>
       <width>41</width>
       <height>41</height>
@@ -342,7 +342,7 @@ p, li { white-space: pre-wrap; }
    <widget class="QToolButton" name="toolButton_8">
     <property name="geometry">
      <rect>
-      <x>280</x>
+      <x>330</x>
       <y>0</y>
       <width>41</width>
       <height>41</height>
@@ -354,6 +354,25 @@ p, li { white-space: pre-wrap; }
     <property name="icon">
      <iconset resource="recursos.qrc">
       <normaloff>:/imagenes/elipse.png</normaloff>:/imagenes/elipse.png</iconset>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="autoExclusive">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QToolButton" name="toolButton_9">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>0</y>
+      <width>41</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Arcoiris</string>
     </property>
     <property name="checkable">
      <bool>true</bool>
@@ -379,6 +398,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="actionNueva_imagen"/>
     <addaction name="actionAbrir_imagen"/>
     <addaction name="actionCapturar_de_c_mara"/>
+    <addaction name="actionCapturar_de_video"/>
     <addaction name="separator"/>
     <addaction name="actionGuardar"/>
     <addaction name="actionGuardar_como"/>
@@ -418,6 +438,7 @@ p, li { white-space: pre-wrap; }
     </property>
     <addaction name="actionPunto"/>
     <addaction name="actionLinea"/>
+    <addaction name="actionArcoiris"/>
     <addaction name="actionRect_ngulo"/>
     <addaction name="actionElipse"/>
     <addaction name="actionSeleccionar"/>
@@ -557,7 +578,7 @@ p, li { white-space: pre-wrap; }
   </action>
   <action name="actionBrillo_contraste">
    <property name="text">
-    <string>Brillo/Contraste...</string>
+    <string>Brillo/Contraste/Gama...</string>
    </property>
   </action>
   <action name="actionInvertir">
@@ -663,6 +684,16 @@ p, li { white-space: pre-wrap; }
   <action name="actionAjuste_lineal_del_histograma">
    <property name="text">
     <string>Ajuste lineal del histograma...</string>
+   </property>
+  </action>
+  <action name="actionArcoiris">
+   <property name="text">
+    <string>Arcoiris</string>
+   </property>
+  </action>
+  <action name="actionCapturar_de_video">
+   <property name="text">
+    <string>Capturar de video...</string>
    </property>
   </action>
  </widget>

@@ -16,6 +16,7 @@ CONFIG += c++17
 
 SOURCES += main.cpp\
     ajustelineal.cpp \
+    capturardevideo.cpp \
     mainwindow.cpp \
     imagenes.cpp \
     dialognueva.cpp \
@@ -29,6 +30,7 @@ SOURCES += main.cpp\
 
 HEADERS  += mainwindow.h \
     ajustelineal.h \
+    capturardevideo.h \
     imagenes.h \
     dialognueva.h \
     brillocontraste.h \
@@ -41,6 +43,7 @@ HEADERS  += mainwindow.h \
 
 FORMS    += mainwindow.ui \
     ajustelineal.ui \
+    capturardevideo.ui \
     dialognueva.ui \
     brillocontraste.ui \
     suavizados.ui \

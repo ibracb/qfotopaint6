@@ -288,6 +288,98 @@ void cb_punto (int factual, int x, int y)
     foto[factual].modificada= true;
 }
 
+
+//---------------------------------------------------------------------------
+
+Scalar color_arcoiris(){
+
+    static Scalar c = CV_RGB(255, 0, 0);
+    static int estado = 0;
+    const int incr = 10;
+
+    switch(estado){
+    case 0:
+        c.val[1] += incr;
+        if(c.val[1] >= 255){
+            estado++;
+        }
+        break;
+    case 1:
+        c.val[2] -= incr;
+        if(c.val[2] <= 0){
+            estado++;
+        }
+        break;
+    case 2:
+        c.val[0] += incr;
+        if(c.val[0] >= 255){
+            estado++;
+        }
+        break;
+    case 3:
+        c.val[1] -= incr;
+        if(c.val[1] <= 0){
+            estado++;
+        }
+        break;
+    case 4:
+        c.val[2] += incr;
+        if(c.val[2] >= 255){
+            estado++;
+        }
+        break;
+    case 5:
+        c.val[0] -= incr;
+        if(c.val[0] <= 0){
+            estado = 0;
+        }
+        break;
+    }
+    return c;
+}
+
+//---------------------------------------------------------------------------
+
+void cb_arcoiris (int factual, int x, int y)
+{
+    Mat im= foto[factual].img;  // Ojo: esto no es una copia, sino a la misma imagen
+    if (difum_pincel==0)
+        circle(im, Point(x, y), radio_pincel, color_arcoiris(), -1, LINE_AA);
+    else {
+        int tam = radio_pincel + difum_pincel;
+        Rect roi(x - tam, y - tam, 2 * tam + 1, 2 * tam + 1);
+        int posx = tam, posy = tam;
+        if(roi.x < 0){
+            roi.width += roi.x;
+            posx += roi.x;
+            roi.x = 0;
+        }
+        if(roi.y < 0){
+            roi.height += roi.y;
+            posy += roi.y;
+            roi.y = 0;
+        }
+        if(roi.x + roi.width > im.cols){
+            roi.width = im.cols - roi.x;
+        }
+        if(roi.y + roi.height > im.rows){
+            roi.height = im.rows - roi.y;
+        }
+        Mat trozo = im(roi);
+        Mat res(roi.size(), im.type(), color_arcoiris());
+        Mat cop(roi.size(), im.type(), CV_RGB(0,0,0));
+        circle(cop, Point(posx, posy), radio_pincel, CV_RGB(255,255,255), -1, LINE_AA);
+        blur(cop, cop, Size(difum_pincel*2+1, difum_pincel*2+1));
+        multiply(res, cop, res, 1.0/255.0);
+        bitwise_not(cop, cop);
+        multiply(trozo, cop, trozo, 1.0/255.0);
+        trozo = res + trozo;
+    }
+    imshow(foto[factual].nombre, im);
+    foto[factual].modificada= true;
+}
+
+
 //---------------------------------------------------------------------------
 
 void cb_linea (int factual, int x, int y)
@@ -457,7 +549,16 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
             ninguna_accion(factual, x, y);
         break;
 
-        // 2.2. Herramienta LINEA
+    // 2.2. Herramienta ARCOIRIS
+    case HER_ARCOIRIS:
+        if (flags==EVENT_FLAG_LBUTTON && event!=EVENT_LBUTTONUP)
+            cb_arcoiris(factual, x, y);
+        else
+            ninguna_accion(factual, x, y);
+        break;
+
+
+    // 2.3. Herramienta LINEA
     case HER_LINEA:
         if (event==EVENT_LBUTTONUP)
             cb_linea(factual, x, y);
@@ -467,7 +568,7 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
             ninguna_accion(factual, x, y);
         break;
 
-        // 2.3. Herramienta RECTÁNGULO
+    // 2.4. Herramienta RECTÁNGULO
     case HER_RECTANGULO:
         if (event==EVENT_LBUTTONUP)
             cb_rectangulo(factual, x, y);
@@ -477,7 +578,7 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
             ninguna_accion(factual, x, y);
         break;
 
-        // 2.4. Herramienta ELIPSE
+    // 2.5. Herramienta ELIPSE
     case HER_ELIPSE:
         if (event==EVENT_LBUTTONUP)
             cb_elipse(factual, x, y);
@@ -487,7 +588,7 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
             ninguna_accion(factual, x, y);
         break;
 
-        // 2.5. Herramienta SELECCION
+    // 2.6. Herramienta SELECCION
     case HER_SELECCION:
         if (event==EVENT_LBUTTONUP)
             cb_seleccionar(factual, x, y);
@@ -560,11 +661,19 @@ void rotar_exacto (int nfoto, int nres, int grado)
 
 //---------------------------------------------------------------------------
 
-void ver_brillo_contraste (int nfoto, double suma, double prod, bool guardar)
+void ver_brillo_contraste_gama (int nfoto, double suma, double prod, double gama, bool guardar)
 {
     assert(nfoto>=0 && nfoto<MAX_VENTANAS && foto[nfoto].usada);
     Mat img;
     foto[nfoto].img.convertTo(img, CV_8UC3, prod, suma);
+
+    Mat img32;
+    img.convertTo(img32, CV_32FC3, 1.0 / 255);
+
+    pow(img32, 1 / gama, img32);
+
+    img32.convertTo(img, CV_8UC3, 255);
+
     imshow(foto[nfoto].nombre, img);
     if (guardar) {
         img.copyTo(foto[nfoto].img);

@@ -40,7 +40,7 @@ struct ventana {
 //    Enumerado con los distintos tipos posibles de herramientas
 //    que se pueden usar. Añadir nuevas aquí
 
-enum tipo_herramienta {HER_PUNTO, HER_LINEA, HER_SELECCION, HER_RECTANGULO, HER_ELIPSE};
+enum tipo_herramienta {HER_PUNTO, HER_LINEA, HER_SELECCION, HER_RECTANGULO, HER_ELIPSE, HER_ARCOIRIS};
 
 
 ///////////////////////////////////////////////////////////////////
@@ -141,7 +141,7 @@ void rotar_exacto (int nfoto, int nres, int grado);
 // Rota la imagen contenida en nfoto, en la cantidad 90*grado
 // y la almacena en nres. Se trata siempre de una rotación exacta
 
-void ver_brillo_contraste (int nfoto, double suma, double prod,
+void ver_brillo_contraste_gama(int nfoto, double suma, double prod, double gama,
                            bool guardar= false);
 // Modifica la imagen en nfoto, tomando para cada píxel A(x,y) el valor:
 // A(x,y)*prod + suma. Si guardar==true se guarda la imagen, y en otro caso
