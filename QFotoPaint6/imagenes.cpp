@@ -25,6 +25,8 @@ bool preguntar_guardar= false;
 
 bool callback_inactivo= false;
 
+int incr_arcoiris = 10;
+
 static int numpos= 0; // Número actual en el orden de posición de las ventanas
 
 ///////////////////////////////////////////////////////////////////
@@ -295,7 +297,7 @@ Scalar color_arcoiris(){
 
     static Scalar c = CV_RGB(255, 0, 0);
     static int estado = 0;
-    const int incr = 10;
+    const int incr = incr_arcoiris;
 
     switch(estado){
     case 0:

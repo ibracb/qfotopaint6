@@ -69,6 +69,9 @@ extern bool preguntar_guardar;
 extern bool callback_inactivo;
 // El callback de las ventanas está inactivo por estar ejecutando una herramienta
 
+extern int incr_arcoiris;
+// Incremento actual para establecer la velocidad de pintado del arcoíris
+
 ///////////////////////////////////////////////////////////////////
 /////////  FUNCIONES DE MANEJO DE VENTANAS           //////////////
 ///////////////////////////////////////////////////////////////////
