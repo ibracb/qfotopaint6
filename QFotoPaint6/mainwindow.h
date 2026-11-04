@@ -73,6 +73,7 @@ private slots:
     void on_toolButton_9_clicked();
     void on_actionArcoiris_triggered();
     void on_actionCapturar_de_video_triggered();
+    void on_actionBajorrelieve_triggered();
 };
 
 extern MainWindow *w;

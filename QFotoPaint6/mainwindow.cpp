@@ -18,6 +18,7 @@ using namespace cv;
 #include "video.h"
 #include "ajustelineal.h"
 #include "capturardevideo.h"
+#include "bajorrelieve.h"
 
 QString FiltroImagen = "Todos los formatos (*.jpg *.jpeg *.jpe .jp2 *.tif *.tiff *.png *.gif *.bmp *.dib *.webp *.ppm);;Archivos JPG (*.jpg *.jpeg *.jpe);;Archivos TIF (*.tif *.tiff);;Archivos PNG (*.png);;Archivos WEBP (*.webp);;Archivos GIF (*.gif);;Archivos BMP (*.bmp *.dib);;Otros (*.*)";
 
@@ -435,6 +436,16 @@ void MainWindow::on_actionCapturar_de_video_triggered()
                 cv.exec();
             }
         }
+    }
+}
+
+
+void MainWindow::on_actionBajorrelieve_triggered()
+{
+    if(foto_activa() != -1 && primera_libre() != -1){
+        // ver_bajorrelieve(foto_activa(), primera_libre(), radio_pincel/50.0, difum_pincel*3, 3, 0);
+        Bajorrelieve br(foto_activa(), primera_libre(), this);
+        br.exec();
     }
 }
 

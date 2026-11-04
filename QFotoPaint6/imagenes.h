@@ -165,11 +165,14 @@ void ver_histograma(int nfoto, int canal, int nres);
 void copiar_a_nueva(int nfoto, int nres);
 // Copiar el ROI de nfoto a una imagen nueva en nres
 
-string Lt1(string cadena);
-// Convertir una cadena de UTF8 a Latin1
-
 void ver_ajuste_lineal(int nfoto, double pmin, double pmax, bool guardar=false);
 // Operación de ajuste lineal del histograma
 // con percentiles pmin y pmax
+
+void ver_bajorrelieve(int nfoto, int nres, double grado, double angulo, int tam, int textura, bool guardar=false);
+// Aplicar el efecto de bajo relieve a la imagen nfoto
+
+string Lt1(string cadena);
+// Convertir una cadena de UTF8 a Latin1
 
 #endif // IMAGENES_H
