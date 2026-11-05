@@ -10,10 +10,7 @@ Bajorrelieve::Bajorrelieve(int numfoto, int numres, QWidget *parent)
     nfoto = numfoto;
     nres = numres;
     ntextura = 3;
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 Bajorrelieve::~Bajorrelieve()
@@ -22,7 +19,7 @@ Bajorrelieve::~Bajorrelieve()
     delete ui;
 }
 
-void Bajorrelieve::on_horizontalSlider_valueChanged(int value)
+void Bajorrelieve::actualizar()
 {
     ver_bajorrelieve(nfoto, nres,
                      ui->horizontalSlider->value()/100.0,
@@ -30,69 +27,53 @@ void Bajorrelieve::on_horizontalSlider_valueChanged(int value)
                      ui->spinBox->value(), ntextura);
 }
 
+void Bajorrelieve::on_horizontalSlider_valueChanged(int value)
+{
+    actualizar();
+}
+
 void Bajorrelieve::on_dial_valueChanged(int value)
 {
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 void Bajorrelieve::on_radioButton_clicked()
 {
     ntextura = 0;
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 
 void Bajorrelieve::on_radioButton_2_clicked()
 {
     ntextura = 1;
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 
 void Bajorrelieve::on_radioButton_3_clicked()
 {
     ntextura = 2;
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 
 void Bajorrelieve::on_radioButton_4_clicked()
 {
     ntextura = 3;
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 
 void Bajorrelieve::on_spinBox_valueChanged(int arg1)
 {
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
 }
 
 
 void Bajorrelieve::on_Bajorrelieve_accepted()
 {
-    ver_bajorrelieve(nfoto, nres,
-                     ui->horizontalSlider->value()/100.0,
-                     ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+    actualizar();
     destroyWindow("Bajorrelieve");
 }
 
@@ -101,5 +82,3 @@ void Bajorrelieve::on_Bajorrelieve_rejected()
 {
     destroyWindow("Bajorrelieve");
 }
-
-
