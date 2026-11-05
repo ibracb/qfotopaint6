@@ -19,6 +19,7 @@ using namespace cv;
 #include "ajustelineal.h"
 #include "capturardevideo.h"
 #include "bajorrelieve.h"
+#include "pincharestirar.h"
 
 QString FiltroImagen = "Todos los formatos (*.jpg *.jpeg *.jpe .jp2 *.tif *.tiff *.png *.gif *.bmp *.dib *.webp *.ppm);;Archivos JPG (*.jpg *.jpeg *.jpe);;Archivos TIF (*.tif *.tiff);;Archivos PNG (*.png);;Archivos WEBP (*.webp);;Archivos GIF (*.gif);;Archivos BMP (*.bmp *.dib);;Otros (*.*)";
 
@@ -446,6 +447,24 @@ void MainWindow::on_actionBajorrelieve_triggered()
         // ver_bajorrelieve(foto_activa(), primera_libre(), radio_pincel/50.0, difum_pincel*3, 3, 0);
         Bajorrelieve br(foto_activa(), primera_libre(), this);
         br.exec();
+    }
+}
+
+
+void MainWindow::on_actionEscala_de_color_triggered()
+{
+    if(foto_activa() != -1 && primera_libre() != -1){
+        escala_color(foto_activa(), primera_libre());
+    }
+}
+
+
+void MainWindow::on_actionPinchar_Estirar_triggered()
+{
+    if(foto_activa() != -1){
+        //ver_pinchar_estirar(foto_activa(), 200, 200, radio_pincel*10, difum_pincel*100);
+        PincharEstirar pe(foto_activa(), this);
+        pe.exec();
     }
 }
 

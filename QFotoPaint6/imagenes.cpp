@@ -844,6 +844,81 @@ void ver_bajorrelieve(int nfoto, int nres, double grado, double angulo, int tam,
 
 //---------------------------------------------------------------------------
 
+void escala_color(int nfoto, int nres){
+
+    Mat gris;
+    cvtColor(foto[nfoto].img, gris, COLOR_BGR2GRAY);
+
+    cvtColor(gris, gris, COLOR_GRAY2BGR);
+    Mat lut(256, 1, CV_8UC3);
+
+    int vr = color_pincel.val[2];
+    int vg = color_pincel.val[1];
+    int vb = color_pincel.val[0];
+
+    int vgris = (vr + vg + vb) / 3;
+
+    for(int A=0; A<256; A++){
+        if(A<vgris){
+            lut.at<Vec3b>(A) = Vec3b(vb*A/vgris, vg*A/vgris, vr*A/vgris);
+        }
+        else{
+            lut.at<Vec3b>(A) = Vec3b(
+                vb + (255 - vb) * (A - vgris) / (256 - vgris),
+                vg + (255 - vg) * (A - vgris) / (256 - vgris),
+                vr + (255 - vr) * (A - vgris) / (256 - vgris)
+            );
+        }
+    }
+
+    Mat res;
+    LUT(gris, lut, res);
+    crear_nueva(nres, res);
+}
+
+//---------------------------------------------------------------------------
+
+void ver_pinchar_estirar(int nfoto, int cx, int cy, double radio, double grado, bool guardar){
+
+    Mat S(foto[nfoto].img.size(), CV_32FC1);
+    double r2 = radio * radio;
+    for(int y=0; y<S.rows; y++){
+        for(int x = 0; x < S.cols; x++){
+            S.at<float>(y, x) = exp(-((x-cx)*(x-cx)+(y-cy)*(y-cy))/r2);
+        }
+    }
+    //imshow("S", S);
+
+    Mat Gx, Gy;
+    Sobel(S, Gx, -1, 1, 0, 3, grado);
+    Sobel(S, Gy, -1, 0, 1, 3, grado);
+
+    //imshow("Gx", Gx);
+    //imshow("Gy", Gy);
+    multiply(S, Gx, Gx);
+    multiply(S, Gy, Gy);
+
+    for(int y=0; y<S.rows; y++){
+        for(int x = 0; x < S.cols; x++){
+            Gx.at<float>(y, x) += x;
+            Gy.at<float>(y, x) += y;
+        }
+    }
+
+    Mat res;
+    remap(foto[nfoto].img, res, Gx, Gy, INTER_CUBIC, BORDER_REFLECT);
+    imshow("Pinchar/estirar", res);
+
+    if(guardar){
+        res.copyTo(foto[nfoto].img);
+        foto[nfoto].modificada = true;
+        mostrar(nfoto);
+    }
+
+}
+
+//---------------------------------------------------------------------------
+
 string Lt1(string cadena)
 {
     QString temp= QString::fromUtf8(cadena.c_str());

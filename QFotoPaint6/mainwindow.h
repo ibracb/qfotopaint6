@@ -74,6 +74,8 @@ private slots:
     void on_actionArcoiris_triggered();
     void on_actionCapturar_de_video_triggered();
     void on_actionBajorrelieve_triggered();
+    void on_actionEscala_de_color_triggered();
+    void on_actionPinchar_Estirar_triggered();
 };
 
 extern MainWindow *w;

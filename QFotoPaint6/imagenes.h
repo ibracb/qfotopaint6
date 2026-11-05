@@ -172,6 +172,12 @@ void ver_ajuste_lineal(int nfoto, double pmin, double pmax, bool guardar=false);
 void ver_bajorrelieve(int nfoto, int nres, double grado, double angulo, int tam, int textura, bool guardar=false);
 // Aplicar el efecto de bajo relieve a la imagen nfoto
 
+void escala_color(int nfoto, int nres);
+// Transformación de escala de color, usando el color_pincel
+
+void ver_pinchar_estirar(int nfoto, int cx, int cy, double radio, double grado, bool guardar = false);
+// Transformación geométrica de pinchar/estirar
+
 string Lt1(string cadena);
 // Convertir una cadena de UTF8 a Latin1
 
