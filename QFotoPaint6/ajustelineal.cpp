@@ -20,9 +20,20 @@ AjusteLineal::~AjusteLineal()
     delete ui;
 }
 
+void AjusteLineal::actualizar_limites()
+{
+    const int maxMin = 100 - ui->spinBox_2->value();
+    const int maxMax = 100 - ui->spinBox->value();
+    ui->spinBox->setMaximum(maxMin);
+    ui->horizontalSlider->setMaximum(maxMin);
+    ui->spinBox_2->setMaximum(maxMax);
+    ui->horizontalSlider_2->setMaximum(maxMax);
+}
+
 void AjusteLineal::on_horizontalSlider_valueChanged(int value)
 {
     ui->spinBox->setValue(value);
+    actualizar_limites();
     if(ui->checkBox->isChecked()){
         ver_ajuste_lineal(nfoto, ui->spinBox->value(), ui->spinBox_2->value());
     }
@@ -32,12 +43,14 @@ void AjusteLineal::on_horizontalSlider_valueChanged(int value)
 void AjusteLineal::on_spinBox_valueChanged(int arg1)
 {
     ui->horizontalSlider->setValue(arg1);
+    actualizar_limites();
 }
 
 
 void AjusteLineal::on_horizontalSlider_2_valueChanged(int value)
 {
     ui->spinBox_2->setValue(value);
+    actualizar_limites();
     if(ui->checkBox->isChecked()){
         ver_ajuste_lineal(nfoto, ui->spinBox->value(), ui->spinBox_2->value());
     }
@@ -47,6 +60,7 @@ void AjusteLineal::on_horizontalSlider_2_valueChanged(int value)
 void AjusteLineal::on_spinBox_2_valueChanged(int arg1)
 {
     ui->horizontalSlider_2->setValue(arg1);
+    actualizar_limites();
 }
 
 

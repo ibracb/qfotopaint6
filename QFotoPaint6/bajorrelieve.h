@@ -41,6 +41,8 @@ private:
     int nfoto;
     int nres;
     int ntextura;
+
+    void actualizar();
 };
 
 #endif // BAJORRELIEVE_H

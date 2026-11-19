@@ -25,6 +25,8 @@ bool preguntar_guardar= false;
 
 bool callback_inactivo= false;
 
+int incr_arcoiris = 10;
+
 static int numpos= 0; // Número actual en el orden de posición de las ventanas
 
 ///////////////////////////////////////////////////////////////////
@@ -249,53 +251,11 @@ void cb_close (int factual)
 
 //---------------------------------------------------------------------------
 
-void cb_punto (int factual, int x, int y)
-{
-    Mat im= foto[factual].img;  // Ojo: esto no es una copia, sino a la misma imagen
-    if (difum_pincel==0)
-        circle(im, Point(x, y), radio_pincel, color_pincel, -1, LINE_AA);
-    else {
-        int tam = radio_pincel + difum_pincel;
-        Rect roi(x - tam, y - tam, 2 * tam + 1, 2 * tam + 1);
-        int posx = tam, posy = tam;
-        if(roi.x < 0){
-            roi.width += roi.x;
-            posx += roi.x;
-            roi.x = 0;
-        }
-        if(roi.y < 0){
-            roi.height += roi.y;
-            posy += roi.y;
-            roi.y = 0;
-        }
-        if(roi.x + roi.width > im.cols){
-            roi.width = im.cols - roi.x;
-        }
-        if(roi.y + roi.height > im.rows){
-            roi.height = im.rows - roi.y;
-        }
-        Mat trozo = im(roi);
-        Mat res(roi.size(), im.type(), color_pincel);
-        Mat cop(roi.size(), im.type(), CV_RGB(0,0,0));
-        circle(cop, Point(posx, posy), radio_pincel, CV_RGB(255,255,255), -1, LINE_AA);
-        blur(cop, cop, Size(difum_pincel*2+1, difum_pincel*2+1));
-        multiply(res, cop, res, 1.0/255.0);
-        bitwise_not(cop, cop);
-        multiply(trozo, cop, trozo, 1.0/255.0);
-        trozo = res + trozo;
-    }
-    imshow(foto[factual].nombre, im);
-    foto[factual].modificada= true;
-}
-
-
-//---------------------------------------------------------------------------
-
 Scalar color_arcoiris(){
 
     static Scalar c = CV_RGB(255, 0, 0);
     static int estado = 0;
-    const int incr = 10;
+    const int incr = incr_arcoiris;
 
     switch(estado){
     case 0:
@@ -340,11 +300,19 @@ Scalar color_arcoiris(){
 
 //---------------------------------------------------------------------------
 
-void cb_arcoiris (int factual, int x, int y)
+void cb_punto (int factual, int x, int y, bool arcoiris = false)
 {
     Mat im= foto[factual].img;  // Ojo: esto no es una copia, sino a la misma imagen
-    if (difum_pincel==0)
-        circle(im, Point(x, y), radio_pincel, color_arcoiris(), -1, LINE_AA);
+    Scalar color;
+    if(arcoiris){
+        color = color_arcoiris();
+    }
+    else{
+        color = color_pincel;
+    }
+    if (difum_pincel==0){
+        circle(im, Point(x, y), radio_pincel, color, -1, LINE_AA);
+    }
     else {
         int tam = radio_pincel + difum_pincel;
         Rect roi(x - tam, y - tam, 2 * tam + 1, 2 * tam + 1);
@@ -366,7 +334,7 @@ void cb_arcoiris (int factual, int x, int y)
             roi.height = im.rows - roi.y;
         }
         Mat trozo = im(roi);
-        Mat res(roi.size(), im.type(), color_arcoiris());
+        Mat res(roi.size(), im.type(), color);
         Mat cop(roi.size(), im.type(), CV_RGB(0,0,0));
         circle(cop, Point(posx, posy), radio_pincel, CV_RGB(255,255,255), -1, LINE_AA);
         blur(cop, cop, Size(difum_pincel*2+1, difum_pincel*2+1));
@@ -552,7 +520,7 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
     // 2.2. Herramienta ARCOIRIS
     case HER_ARCOIRIS:
         if (flags==EVENT_FLAG_LBUTTON && event!=EVENT_LBUTTONUP)
-            cb_arcoiris(factual, x, y);
+            cb_punto(factual, x, y, true);
         else
             ninguna_accion(factual, x, y);
         break;

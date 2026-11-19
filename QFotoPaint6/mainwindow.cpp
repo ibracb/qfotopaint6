@@ -468,3 +468,9 @@ void MainWindow::on_actionPinchar_Estirar_triggered()
     }
 }
 
+
+void MainWindow::on_horizontalSlider_3_valueChanged(int value)
+{
+    incr_arcoiris = value;
+}
+

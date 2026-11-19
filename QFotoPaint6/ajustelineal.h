@@ -33,6 +33,10 @@ private slots:
 private:
     Ui::AjusteLineal *ui;
     int nfoto;
+
+    // Restricción pmin + pmax <= 100: cada percentil puede llegar como mucho
+    // hasta lo que deja libre el otro.
+    void actualizar_limites();
 };
 
 #endif // AJUSTELINEAL_H
