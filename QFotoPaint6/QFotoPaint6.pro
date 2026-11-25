@@ -22,6 +22,7 @@ SOURCES += main.cpp\
     imagenes.cpp \
     dialognueva.cpp \
     brillocontraste.cpp \
+    matsatlum.cpp \
     pincharestirar.cpp \
     suavizados.cpp \
     video.cpp \
@@ -37,6 +38,7 @@ HEADERS  += mainwindow.h \
     imagenes.h \
     dialognueva.h \
     brillocontraste.h \
+    matsatlum.h \
     pincharestirar.h \
     suavizados.h \
     video.h \
@@ -51,6 +53,7 @@ FORMS    += mainwindow.ui \
     capturardevideo.ui \
     dialognueva.ui \
     brillocontraste.ui \
+    matsatlum.ui \
     pincharestirar.ui \
     suavizados.ui \
     rotaravideo.ui \

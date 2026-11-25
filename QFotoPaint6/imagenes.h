@@ -181,6 +181,12 @@ void escala_color(int nfoto, int nres);
 void ver_pinchar_estirar(int nfoto, int cx, int cy, double radio, double grado, bool guardar = false);
 // Transformación geométrica de pinchar/estirar
 
+void ver_matiz_sat_lum(int nfoto, int matiz, double sat, double lumn, bool guardar=false);
+// Ajuste de matiz/saturación/luminosidad
+
+void espectro(int nfoto, int res);
+// Calcula la magnitud de la transformada de Fourier centrada
+
 string Lt1(string cadena);
 // Convertir una cadena de UTF8 a Latin1
 

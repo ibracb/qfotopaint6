@@ -77,6 +77,8 @@ private slots:
     void on_actionEscala_de_color_triggered();
     void on_actionPinchar_Estirar_triggered();
     void on_horizontalSlider_3_valueChanged(int value);
+    void on_actionMatiz_Saturaci_n_Luminosidad_triggered();
+    void on_actionEspectro_triggered();
 };
 
 extern MainWindow *w;

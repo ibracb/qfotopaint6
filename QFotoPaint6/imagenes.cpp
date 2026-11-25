@@ -887,6 +887,86 @@ void ver_pinchar_estirar(int nfoto, int cx, int cy, double radio, double grado, 
 
 //---------------------------------------------------------------------------
 
+void ver_matiz_sat_lum(int nfoto, int matiz, double sat, double lumn, bool guardar){
+
+    Mat hls;
+    cvtColor(foto[nfoto].img, hls, COLOR_BGR2HLS_FULL);
+
+    Mat canales[3];
+    split(hls, canales);
+    //canales[0] += matiz;
+    Mat im16;
+    canales[0].convertTo(im16, CV_16S, 1, matiz);
+    bitwise_and(im16, Scalar(255), im16);
+    im16.convertTo(canales[0], CV_8U);
+
+    canales[1] *= lumn;
+    canales[2] *= sat;
+
+    merge(canales, 3, hls);
+
+    Mat res;
+    cvtColor(hls, res, COLOR_HLS2BGR_FULL);
+    imshow(foto[nfoto].nombre, res);
+    if(guardar){
+        res.copyTo(foto[nfoto].img);
+        foto[nfoto].modificada = true;
+    }
+
+}
+
+//---------------------------------------------------------------------------
+
+void espectro(int nfoto, int nres){
+
+    //Definimos un array para los canales
+    Mat canales[3];
+
+    //Separamos la imagen en canales
+    split(foto[nfoto].img, canales);
+
+    //Realizamos el procesamiento para cada canal
+    for(int i=0; i<3; i++){
+        Mat im32;
+        canales[i].convertTo(im32, CV_32F);
+        Mat imgdft;
+        dft(im32, imgdft, DFT_COMPLEX_OUTPUT+cv::DFT_SCALE);
+
+        Mat can2[2];
+        split(imgdft, can2);
+        Mat mag;
+        magnitude(can2[0], can2[1], mag);
+        //imshow("dft", mag);
+        //waitKey(0);
+        mag.convertTo(canales[i], CV_8U, -255, 255);
+    }
+    Mat res;
+    merge(canales, 3, res);
+
+    Mat res2 = res.clone();
+    int H = res.rows;
+    int W = res.cols;
+    Rect roi1(0, 0, W/2, H/2);
+    Rect roi2((W+1)/2, (H+1)/2, W/2, H/2);
+    res(roi1).copyTo(res2(roi2));
+
+    roi1 = Rect(W/2, 0, (W+1)/2, H/2);
+    roi2 = Rect(0, (H+1)/2, (W+1)/2, H/2);
+    res(roi1).copyTo(res2(roi2));
+
+    roi1 = Rect(0, H/2, W/2, (H+1)/2);
+    roi2 = Rect((W+1)/2, 0, W/2, (H+1)/2);
+    res(roi1).copyTo(res2(roi2));
+
+    roi1 = Rect(W/2, H/2, (W+1)/2, (H+1)/2);
+    roi2 = Rect(0, 0, (W+1)/2, (H+1)/2);
+    res(roi1).copyTo(res2(roi2));
+
+    crear_nueva(nres, res2);
+}
+
+//---------------------------------------------------------------------------
+
 string Lt1(string cadena)
 {
     QString temp= QString::fromUtf8(cadena.c_str());

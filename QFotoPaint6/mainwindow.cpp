@@ -20,6 +20,7 @@ using namespace cv;
 #include "capturardevideo.h"
 #include "bajorrelieve.h"
 #include "pincharestirar.h"
+#include "matsatlum.h"
 
 QString FiltroImagen = "Todos los formatos (*.jpg *.jpeg *.jpe .jp2 *.tif *.tiff *.png *.gif *.bmp *.dib *.webp *.ppm);;Archivos JPG (*.jpg *.jpeg *.jpe);;Archivos TIF (*.tif *.tiff);;Archivos PNG (*.png);;Archivos WEBP (*.webp);;Archivos GIF (*.gif);;Archivos BMP (*.bmp *.dib);;Otros (*.*)";
 
@@ -472,5 +473,23 @@ void MainWindow::on_actionPinchar_Estirar_triggered()
 void MainWindow::on_horizontalSlider_3_valueChanged(int value)
 {
     incr_arcoiris = value;
+}
+
+
+void MainWindow::on_actionMatiz_Saturaci_n_Luminosidad_triggered()
+{
+    if(foto_activa() != -1){
+        /*ver_matiz_sat_lum(foto_activa(), radio_pincel*2, difum_pincel/50.0, 1.0);*/
+        MatSatLum msl(foto_activa(), this);
+        msl.exec();
+    }
+}
+
+
+void MainWindow::on_actionEspectro_triggered()
+{
+    if(foto_activa() != -1 && primera_libre() != -1){
+        espectro(foto_activa(), primera_libre());
+    }
 }
 
