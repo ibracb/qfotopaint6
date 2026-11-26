@@ -27,9 +27,18 @@ private slots:
 
     void on_MatSatLum_rejected();
 
+    void on_checkBox_stateChanged(int arg1);
+
+    void on_spinBox_valueChanged(int arg1);
+
+    void on_spinBox_2_valueChanged(int arg1);
+
+    void on_spinBox_3_valueChanged(int arg1);
+
 private:
     Ui::MatSatLum *ui;
     int nfoto;
+    void actualizar();
 };
 
 #endif // MATSATLUM_H
