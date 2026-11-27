@@ -79,6 +79,7 @@ private slots:
     void on_horizontalSlider_3_valueChanged(int value);
     void on_actionMatiz_Saturaci_n_Luminosidad_triggered();
     void on_actionEspectro_triggered();
+    void on_actionPerspectiva_triggered();
 };
 
 extern MainWindow *w;

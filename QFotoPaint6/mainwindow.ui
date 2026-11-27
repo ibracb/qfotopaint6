@@ -536,6 +536,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="actionMedia_ponderada"/>
     <addaction name="actionEscala_de_color"/>
     <addaction name="actionEspectro"/>
+    <addaction name="actionPerspectiva"/>
    </widget>
    <widget class="QMenu" name="menuEfectos">
     <property name="title">
@@ -797,6 +798,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionEspectro">
    <property name="text">
     <string>Espectro</string>
+   </property>
+  </action>
+  <action name="actionPerspectiva">
+   <property name="text">
+    <string>Perspectiva...</string>
    </property>
   </action>
  </widget>

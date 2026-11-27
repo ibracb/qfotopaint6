@@ -187,6 +187,9 @@ void ver_matiz_sat_lum(int nfoto, int matiz, double sat, double lumn, bool guard
 void espectro(int nfoto, int res);
 // Calcula la magnitud de la transformada de Fourier centrada
 
+void ver_perspectiva(int norig, int ndest, Point2f ptoring[4], Point2f ptdest[4], bool guardar=false);
+// Transformación perspectiva...
+
 string Lt1(string cadena);
 // Convertir una cadena de UTF8 a Latin1
 
