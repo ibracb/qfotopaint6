@@ -48,6 +48,7 @@ Perspectiva::Perspectiva(QWidget *parent)
     , ui(new Ui::Perspectiva)
 {
     ui->setupUi(this);
+    activar_callback_fotos(false);
     for (int i= 0, pos= 0; i<MAX_VENTANAS; i++) {
         if (foto[i].usada) {
             ui->listWidget->addItem(QString::fromStdString(foto[i].nombre));
@@ -83,6 +84,7 @@ Perspectiva::Perspectiva(QWidget *parent)
 
 Perspectiva::~Perspectiva()
 {
+    activar_callback_fotos(true);
     delete ui;
 }
 
