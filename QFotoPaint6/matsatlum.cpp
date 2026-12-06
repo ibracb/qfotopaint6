@@ -25,7 +25,7 @@ void MatSatLum::actualizar()
                           ui->horizontalSlider->value()/100.0,
                           ui->horizontalSlider_2->value()/100.0);
     else
-        mostrar(nfoto);   // sin previsualización: se ve la imagen original
+        mostrar(nfoto);
 }
 
 void MatSatLum::on_horizontalSlider_valueChanged(int value)

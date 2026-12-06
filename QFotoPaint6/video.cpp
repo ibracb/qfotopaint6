@@ -2,6 +2,7 @@
 
 #include "video.h"
 #include <math.h>
+#include "QMessageBox"
 
 ///////////////////////////////////////////////////////////////////
 /////////  VARIABLES GLOBALES PRIVADAS               //////////////
@@ -135,6 +136,83 @@ void capturar_de_camara(int nres){
         cerr << "No se ha podido abrir la cámara.";
     }
     cap.release();
+}
+
+//---------------------------------------------------------------------------
+
+void callback_suavi(int evento, int x, int y, int flags, void *pt){
+    if(evento == EVENT_CLOSE){
+        int *pi = (int *) pt;
+        *pi = 0;
+    }
+}
+
+//---------------------------------------------------------------------------
+
+void suavizado_temporal(string nombre){
+
+    VideoCapture cap(0);
+    //VideoCapture cap("C:/OpenCV/OpenCV4.10.0G/samples/bin/vtest.avi");
+
+    Mat frame;
+    if(!cap.isOpened() || !cap.read(frame)){
+        QMessageBox::information(nullptr, "Error al abrir la cámara", "No se ha podido abrir la cámara");
+        return;
+    }
+
+    Mat media = frame.clone();
+
+    media.convertTo(media, CV_32F);
+
+    //double alfa = 0.99;
+    double alfa = 0;
+
+    int alfa_int = 50;
+    int seguir = 1;
+    int grabando = 0; //controlar estado
+    int tecla = -1;
+    VideoWriter wri(nombre, VideoWriter::fourcc('M', 'P', 'E', 'G'), 30, frame.size(), true);
+    if(!wri.isOpened()){
+        QMessageBox::information(nullptr, "Error al crear el vídeo", "No se ha podido crear el archivo de vídeo");
+        return;
+    }
+
+    namedWindow("Pulse una tecla");
+    setMouseCallback("Pulse una tecla", callback_suavi, &seguir);
+    createTrackbar("Inercia", "Pulse una tecla", &alfa_int, 100);
+
+    while(cap.read(frame) && seguir){
+        tecla = waitKey(1);
+
+        if(tecla == 27){
+            break;
+        } else if(tecla != -1){
+            if(!grabando){
+                grabando = 1;
+            }
+            else{
+                break;
+            }
+        }
+
+        frame.convertTo(frame, CV_32F);
+        //media = alfa * media + (1 - alfa) * frame;
+        alfa = alfa_int / 100.0;
+        addWeighted(media, alfa, frame, 1 - alfa, 0, media);
+        Mat res;
+        media.convertTo(res, CV_8U);
+
+        if(grabando){
+            wri.write(res);
+            circle(res, Point(res.cols/2+4, 50+4), 10, CV_RGB(0, 0, 0), -1);
+            circle(res, Point(res.cols/2, 50), 10, CV_RGB(255, 0, 0), -1);
+        }
+        //flip(res, res, 1);
+        imshow("Pulse una tecla", res);
+
+    }
+    destroyWindow("Pulse una tecla");
+    wri.release();
 }
 
 //---------------------------------------------------------------------------

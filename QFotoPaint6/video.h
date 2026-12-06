@@ -35,4 +35,7 @@ void mostrar_camara (void);
 void capturar_de_camara(int nres);
 // Captura de la cámara y crea la imagen en nres
 
+void suavizado_temporal(string nombre);
+// Suavizado temporal
+
 #endif // VIDEO_H

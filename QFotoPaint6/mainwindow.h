@@ -80,6 +80,7 @@ private slots:
     void on_actionMatiz_Saturaci_n_Luminosidad_triggered();
     void on_actionEspectro_triggered();
     void on_actionPerspectiva_triggered();
+    void on_actionSuavizado_temporal_triggered();
 };
 
 extern MainWindow *w;

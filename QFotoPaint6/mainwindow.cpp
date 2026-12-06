@@ -519,3 +519,12 @@ void MainWindow::on_actionPerspectiva_triggered()
         pe.exec();
     }
 }
+
+void MainWindow::on_actionSuavizado_temporal_triggered()
+{
+    QString nombre = QFileDialog::getSaveFileName();
+    if(!nombre.isEmpty()){
+        suavizado_temporal(nombre.toLatin1().data());
+    }
+}
+

@@ -570,9 +570,15 @@ p, li { white-space: pre-wrap; }
      </property>
      <addaction name="actionImagen_media"/>
     </widget>
+    <widget class="QMenu" name="menuV_deo_a_video">
+     <property name="title">
+      <string>Vídeo a video</string>
+     </property>
+     <addaction name="actionSuavizado_temporal"/>
+    </widget>
     <addaction name="menuImagen_a_v_deo"/>
     <addaction name="menuV_deo_a_imagen"/>
-    <addaction name="actionV_deo_a_video"/>
+    <addaction name="menuV_deo_a_video"/>
    </widget>
    <widget class="QMenu" name="menuAyuda">
     <property name="title">
@@ -695,11 +701,6 @@ p, li { white-space: pre-wrap; }
     <string>Media...</string>
    </property>
   </action>
-  <action name="actionV_deo_a_video">
-   <property name="text">
-    <string>Vídeo a video</string>
-   </property>
-  </action>
   <action name="actionRotar_imagen">
    <property name="text">
     <string>Rotar imagen...</string>
@@ -803,6 +804,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionPerspectiva">
    <property name="text">
     <string>Perspectiva...</string>
+   </property>
+  </action>
+  <action name="actionSuavizado_temporal">
+   <property name="text">
+    <string>Suavizado temporal...</string>
    </property>
   </action>
  </widget>
