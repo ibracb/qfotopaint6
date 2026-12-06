@@ -81,6 +81,7 @@ private slots:
     void on_actionEspectro_triggered();
     void on_actionPerspectiva_triggered();
     void on_actionSuavizado_temporal_triggered();
+    void on_actionNueva_desde_el_portapapeles_triggered();
 };
 
 extern MainWindow *w;

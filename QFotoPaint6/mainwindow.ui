@@ -472,6 +472,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="actionAbrir_imagen"/>
     <addaction name="actionCapturar_de_c_mara"/>
     <addaction name="actionCapturar_de_video"/>
+    <addaction name="actionNueva_desde_el_portapapeles"/>
     <addaction name="separator"/>
     <addaction name="actionGuardar"/>
     <addaction name="actionGuardar_como"/>
@@ -809,6 +810,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionSuavizado_temporal">
    <property name="text">
     <string>Suavizado temporal...</string>
+   </property>
+  </action>
+  <action name="actionNueva_desde_el_portapapeles">
+   <property name="text">
+    <string>Nueva desde el portapapeles</string>
    </property>
   </action>
  </widget>

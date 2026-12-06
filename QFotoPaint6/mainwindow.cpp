@@ -3,6 +3,10 @@
 #include <QFileDialog>
 #include <QColorDialog>
 #include <QMessageBox>
+#include <QClipboard>
+#include <QGuiApplication>
+#include <QImage>
+#include <QMimeData>
 
 #include <opencv2/opencv.hpp>
 using namespace cv;
@@ -525,6 +529,27 @@ void MainWindow::on_actionSuavizado_temporal_triggered()
     QString nombre = QFileDialog::getSaveFileName();
     if(!nombre.isEmpty()){
         suavizado_temporal(nombre.toLatin1().data());
+    }
+}
+
+
+void MainWindow::on_actionNueva_desde_el_portapapeles_triggered()
+{
+    int pl= comprobar_primera_libre();
+    if (pl != -1) {
+        QClipboard *cb= QGuiApplication::clipboard();
+        if (cb->mimeData()->hasImage()) {
+            // Convertir la imagen del portapapeles a Mat (estilo BGR de OpenCV)
+            QImage qimg= cb->image().convertToFormat(QImage::Format_RGB888);
+            Mat tmp(qimg.height(), qimg.width(), CV_8UC3,
+                    (void*)qimg.constBits(), (size_t)qimg.bytesPerLine());
+            Mat img;
+            cvtColor(tmp, img, COLOR_RGB2BGR);
+            crear_nueva(pl, img);
+        }
+        else
+            QMessageBox::warning(this, "Error al crear imagen",
+                                 "Lo siento. El portapapeles no contiene una imagen.");
     }
 }
 
