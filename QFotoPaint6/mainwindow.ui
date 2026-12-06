@@ -505,6 +505,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="separator"/>
     <addaction name="menuVer_histograma"/>
     <addaction name="menuOpciones"/>
+    <addaction name="actionVer_informaci_n"/>
    </widget>
    <widget class="QMenu" name="menuHerramientas">
     <property name="title">
@@ -815,6 +816,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionNueva_desde_el_portapapeles">
    <property name="text">
     <string>Nueva desde el portapapeles</string>
+   </property>
+  </action>
+  <action name="actionVer_informaci_n">
+   <property name="text">
+    <string>Ver información</string>
    </property>
   </action>
  </widget>

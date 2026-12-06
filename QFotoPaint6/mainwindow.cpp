@@ -553,3 +553,12 @@ void MainWindow::on_actionNueva_desde_el_portapapeles_triggered()
     }
 }
 
+
+void MainWindow::on_actionVer_informaci_n_triggered()
+{
+    int fa= foto_activa();
+    if (fa != -1)
+        QMessageBox::information(this, "Información de la imagen",
+                                 QString::fromStdString(informacion_imagen(fa)));
+}
+

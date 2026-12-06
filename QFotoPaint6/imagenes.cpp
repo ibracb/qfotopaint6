@@ -990,6 +990,82 @@ void ver_perspectiva(int norig, int ndest, Point2f ptoring[4], Point2f ptdest[4]
 
 //---------------------------------------------------------------------------
 
+string informacion_imagen(int nfoto)
+{
+    assert(nfoto>=0 && nfoto<MAX_VENTANAS && foto[nfoto].usada && !foto[nfoto].img.empty());
+    Mat img= foto[nfoto].img;
+    string res;
+
+    // 1. Identificación de la imagen
+    res= "Nombre de la imagen: " + foto[nfoto].nombre + "\n";
+
+    // 2. Tamaño en píxeles
+    res+= "Tamaño: " + to_string(img.cols) + " x " + to_string(img.rows) +
+          " píxeles (" + to_string(img.total()) + " en total)\n";
+
+    // 3. Profundidad por canal
+    string prof;
+    switch (img.depth()) {
+        case CV_8U:  prof= "8 bits sin signo (CV_8U)"; break;
+        case CV_8S:  prof= "8 bits con signo (CV_8S)"; break;
+        case CV_16U: prof= "16 bits sin signo (CV_16U)"; break;
+        case CV_16S: prof= "16 bits con signo (CV_16S)"; break;
+        case CV_32S: prof= "32 bits enteros (CV_32S)"; break;
+        case CV_32F: prof= "32 bits reales (CV_32F)"; break;
+        case CV_64F: prof= "64 bits reales (CV_64F)"; break;
+        default:     prof= "desconocida"; break;
+    }
+    res+= "Profundidad: " + to_string(img.elemSize1()*8) + " bits por canal (" + prof + ")\n";
+
+    // 4. Número de canales
+    string canales;
+    switch (img.channels()) {
+        case 1:  canales= "1 (gris)"; break;
+        case 3:  canales= "3 (BGR)"; break;
+        case 4:  canales= "4 (BGRA)"; break;
+        default: canales= to_string(img.channels()); break;
+    }
+    res+= "Canales: " + canales + "\n";
+
+    // 5. Memoria ocupada por la imagen
+    size_t bytes= img.total()*img.elemSize();
+    res+= "Memoria: " + to_string(bytes) + " bytes";
+    if (bytes>=1024*1024)
+        res+= " (" + to_string(bytes/(1024*1024)) + "," +
+              to_string((bytes%(1024*1024))*10/(1024*1024)) + " MB)";
+    else if (bytes>=1024)
+        res+= " (" + to_string(bytes/1024) + "," +
+              to_string((bytes%1024)*10/1024) + " KB)";
+    res+= "\n";
+
+    // 6. Región de interés seleccionada
+    res+= "Región seleccionada: " + to_string(foto[nfoto].roi.x) + "," +
+          to_string(foto[nfoto].roi.y) + " - " + to_string(foto[nfoto].roi.width) +
+          " x " + to_string(foto[nfoto].roi.height) + "\n";
+
+    // 7. Estado de la imagen
+    res+= "Modificada: " + string(foto[nfoto].modificada? "sí": "no") + "\n";
+
+    // 8. Color medio de la imagen (mean devuelve BGR, se muestra en RGB)
+    if (img.channels()==1) {
+        int g= cvRound(mean(img)[0]);
+        res+= "Color medio: R=" + to_string(g) + ", G=" + to_string(g) +
+              ", B=" + to_string(g);
+    }
+    else if (img.channels()==3 || img.channels()==4) {
+        Scalar m= mean(img);
+        res+= "Color medio: R=" + to_string(cvRound(m[2])) +
+              ", G=" + to_string(cvRound(m[1])) +
+              ", B=" + to_string(cvRound(m[0]));
+    }
+    else
+        res+= "Color medio: no disponible";
+
+    return res;
+}
+
+//---------------------------------------------------------------------------
+
 string Lt1(string cadena)
 {
     QString temp= QString::fromUtf8(cadena.c_str());

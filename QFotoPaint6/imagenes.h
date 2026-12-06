@@ -190,6 +190,11 @@ void espectro(int nfoto, int res);
 void ver_perspectiva(int norig, int ndest, Point2f ptoring[4], Point2f ptdest[4], bool guardar=false);
 // Transformación perspectiva...
 
+string informacion_imagen(int nfoto);
+// Devuelve, en una cadena de texto, los datos relevantes de la imagen nfoto:
+// nombre, fichero, tamaño, profundidad, número de canales, memoria ocupada,
+// región de interés seleccionada, si ha sido modificada y su color medio en RGB
+
 string Lt1(string cadena);
 // Convertir una cadena de UTF8 a Latin1
 
