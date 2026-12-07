@@ -40,7 +40,7 @@ struct ventana {
 //    Enumerado con los distintos tipos posibles de herramientas
 //    que se pueden usar. Añadir nuevas aquí
 
-enum tipo_herramienta {HER_PUNTO, HER_LINEA, HER_SELECCION, HER_RECTANGULO, HER_ELIPSE, HER_ARCOIRIS};
+enum tipo_herramienta {HER_PUNTO, HER_LINEA, HER_SELECCION, HER_RECTANGULO, HER_ELIPSE, HER_ARCOIRIS, HER_SUAVIZADO};
 
 
 ///////////////////////////////////////////////////////////////////
@@ -71,6 +71,9 @@ extern bool callback_inactivo;
 
 extern int incr_arcoiris;
 // Incremento actual para establecer la velocidad de pintado del arcoíris
+
+extern int tipo_suavizado;
+// Tipo de suavizado de la herramienta Suavizado: 1=GAUSIANO, 2=MEDIA
 
 ///////////////////////////////////////////////////////////////////
 /////////  FUNCIONES DE MANEJO DE VENTANAS           //////////////
@@ -149,6 +152,16 @@ void ver_brillo_contraste_gama(int nfoto, double suma, double prod, double gama,
 // Modifica la imagen en nfoto, tomando para cada píxel A(x,y) el valor:
 // A(x,y)*prod + suma. Si guardar==true se guarda la imagen, y en otro caso
 // solo se visualiza el resultado, pero sin guardar
+
+void ver_ajuste_rgb(int nfoto, double pr, double sr, double pg, double sg,
+                    double pb, double sb, bool guardar= false);
+// Ajusta de forma independiente los tres canales de color, tomando para cada
+// uno la fórmula: canal*producto + suma, recortando el resultado al intervalo
+// [0,255]. pr y sr son el producto y la suma del rojo, pg y sg los del verde,
+// pb y sb los del azul. Si la imagen es de un solo canal (escala de grises),
+// se usa el promedio de los tres productos y de las tres sumas. Si guardar
+// ==true se guarda la imagen y se marca como modificada; en otro caso solo
+// se visualiza el resultado, pero sin guardar
 
 void ver_suavizado (int nfoto, int ntipo, int tamx, int tamy,
                     bool guardar= false);

@@ -403,6 +403,38 @@ p, li { white-space: pre-wrap; }
      <bool>true</bool>
     </property>
    </widget>
+   <widget class="QToolButton" name="toolButton_10">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>0</y>
+      <width>41</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="toolTip">
+     <string>Suavizado: gaussiana</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset resource="recursos.qrc">
+      <normaloff>:/imagenes/suavizar.png</normaloff>:/imagenes/suavizar.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>32</width>
+      <height>32</height>
+     </size>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="autoExclusive">
+     <bool>true</bool>
+    </property>
+   </widget>
    <widget class="QLabel" name="label_3">
     <property name="geometry">
      <rect>
@@ -511,12 +543,20 @@ p, li { white-space: pre-wrap; }
     <property name="title">
      <string>Herramientas</string>
     </property>
+    <widget class="QMenu" name="menuSuavizado_herramienta">
+     <property name="title">
+      <string>Suavizado</string>
+     </property>
+     <addaction name="actionSuavizado_gaussiana"/>
+     <addaction name="actionSuavizado_media"/>
+    </widget>
     <addaction name="actionPunto"/>
     <addaction name="actionLinea"/>
     <addaction name="actionArcoiris"/>
     <addaction name="actionRect_ngulo"/>
     <addaction name="actionElipse"/>
     <addaction name="actionSeleccionar"/>
+    <addaction name="menuSuavizado_herramienta"/>
    </widget>
    <widget class="QMenu" name="menuTransformar">
     <property name="title">
@@ -531,6 +571,7 @@ p, li { white-space: pre-wrap; }
      <addaction name="actionRotar_91"/>
     </widget>
     <addaction name="actionBrillo_contraste"/>
+    <addaction name="actionAjustar_rojo_verde_azul"/>
     <addaction name="actionMatiz_Saturaci_n_Luminosidad"/>
     <addaction name="actionAjuste_lineal_del_histograma"/>
     <addaction name="actionInvertir"/>
@@ -642,6 +683,25 @@ p, li { white-space: pre-wrap; }
     <string>Seleccionar</string>
    </property>
   </action>
+  <action name="actionSuavizado_gaussiana">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Gaussiana</string>
+   </property>
+  </action>
+  <action name="actionSuavizado_media">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Media</string>
+   </property>
+  </action>
   <action name="actionSeleccionar_todo">
    <property name="text">
     <string>Seleccionar todo</string>
@@ -666,6 +726,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionBrillo_contraste">
    <property name="text">
     <string>Brillo/Contraste/Gama...</string>
+   </property>
+  </action>
+  <action name="actionAjustar_rojo_verde_azul">
+   <property name="text">
+    <string>Ajustar rojo/verde/azul...</string>
    </property>
   </action>
   <action name="actionInvertir">

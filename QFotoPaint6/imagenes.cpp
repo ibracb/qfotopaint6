@@ -27,6 +27,8 @@ bool callback_inactivo= false;
 
 int incr_arcoiris = 10;
 
+int tipo_suavizado = 1;
+
 static int numpos= 0; // Número actual en el orden de posición de las ventanas
 
 ///////////////////////////////////////////////////////////////////
@@ -478,6 +480,66 @@ void cb_ver_seleccion (int factual, int x, int y, bool foto_roi)
 
 //---------------------------------------------------------------------------
 
+void cb_ver_suavizado (int factual, int x, int y)
+{
+    Mat res= foto[factual].img.clone();
+    circle(res, Point(x, y), radio_pincel, CV_RGB(255,255,255), 1, LINE_AA);
+    imshow(foto[factual].nombre, res);
+}
+
+//---------------------------------------------------------------------------
+
+void cb_suavizado (int factual, int x, int y)
+{
+    Mat im= foto[factual].img;  // Ojo: esto no es una copia, sino a la misma imagen
+    int difum= difum_pincel;
+    int tam= radio_pincel + difum;
+    Rect roi(x - tam, y - tam, 2 * tam + 1, 2 * tam + 1);
+    int posx = tam, posy = tam;
+    if(roi.x < 0){
+        roi.width += roi.x;
+        posx += roi.x;
+        roi.x = 0;
+    }
+    if(roi.y < 0){
+        roi.height += roi.y;
+        posy += roi.y;
+        roi.y = 0;
+    }
+    if(roi.x + roi.width > im.cols){
+        roi.width = im.cols - roi.x;
+    }
+    if(roi.y + roi.height > im.rows){
+        roi.height = im.rows - roi.y;
+    }
+    Mat trozo = im(roi);
+
+    // 1. Versión suavizada del trozo (media o gaussiana, con kernel impar)
+    int k= (difum>0? difum: 1) * 2 + 1;
+    Mat suav;
+    if (tipo_suavizado==1)
+        GaussianBlur(trozo, suav, Size(k, k), 0);
+    else
+        blur(trozo, suav, Size(k, k));
+
+    // 2. Máscara circular difuminada (misma técnica que cb_punto)
+    Mat cop(roi.size(), im.type(), CV_RGB(0,0,0));
+    circle(cop, Point(posx, posy), radio_pincel, CV_RGB(255,255,255), -1, LINE_AA);
+    if (difum>0)
+        blur(cop, cop, Size(difum*2+1, difum*2+1));
+
+    // 3. Mezcla: suavizado dentro del círculo, imagen original fuera
+    Mat res(roi.size(), im.type());
+    multiply(suav, cop, res, 1.0/255.0);
+    bitwise_not(cop, cop);
+    multiply(trozo, cop, trozo, 1.0/255.0);
+    trozo = res + trozo;
+    imshow(foto[factual].nombre, im);
+    foto[factual].modificada= true;
+}
+
+//---------------------------------------------------------------------------
+
 void callback (int event, int x, int y, int flags, void *_nfoto)
 {
     int factual= (long long) _nfoto;
@@ -563,6 +625,14 @@ void callback (int event, int x, int y, int flags, void *_nfoto)
         else if (event==EVENT_MOUSEMOVE)
             cb_ver_seleccion(factual, x, y, flags!=EVENT_FLAG_LBUTTON);
         break;    
+
+    // 2.7. Herramienta SUAVIZADO
+    case HER_SUAVIZADO:
+        if (flags==EVENT_FLAG_LBUTTON && event!=EVENT_LBUTTONUP)
+            cb_suavizado(factual, x, y);
+        else
+            cb_ver_suavizado(factual, x, y);
+        break;
 
     }
     escribir_barra_estado();
@@ -651,12 +721,41 @@ void ver_brillo_contraste_gama (int nfoto, double suma, double prod, double gama
 
 //---------------------------------------------------------------------------
 
+void ver_ajuste_rgb (int nfoto, double pr, double sr, double pg, double sg,
+                     double pb, double sb, bool guardar)
+{
+    assert(nfoto>=0 && nfoto<MAX_VENTANAS && foto[nfoto].usada);
+    Mat res;
+    if (foto[nfoto].img.channels()==1) {
+        // Imagen en grises: R=G=B, se usa el promedio de los tres canales
+        double p= (pr+pg+pb)/3;
+        double s= (sr+sg+sb)/3;
+        foto[nfoto].img.convertTo(res, -1, p, s);
+    }
+    else {
+        // Se separa en canales: 0=azul, 1=verde, 2=rojo (3=alfa si existe)
+        vector<Mat> canales;
+        split(foto[nfoto].img, canales);
+        canales[0].convertTo(canales[0], -1, pb, sb);
+        canales[1].convertTo(canales[1], -1, pg, sg);
+        canales[2].convertTo(canales[2], -1, pr, sr);
+        merge(canales, res);
+    }
+    imshow(foto[nfoto].nombre, res);
+    if (guardar) {
+        res.copyTo(foto[nfoto].img);
+        foto[nfoto].modificada= true;
+    }
+}
+
+//---------------------------------------------------------------------------
+
 void ver_suavizado (int nfoto, int ntipo, int tamx, int tamy, bool guardar)
 {
     assert(nfoto>=0 && nfoto<MAX_VENTANAS && foto[nfoto].usada);
     assert(tamx>0 && tamx&1 && tamy>0 && tamy&1);
     Mat img= foto[nfoto].img.clone();
-    Mat trozo = img(foto[nfoto].roi);   //
+    Mat trozo = img(foto[nfoto].roi);
     if (ntipo == 1)
         GaussianBlur(trozo, trozo, Size(tamx, tamy), 0);
     else if (ntipo == 2)

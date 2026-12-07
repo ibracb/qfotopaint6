@@ -15,6 +15,7 @@ TEMPLATE = app
 CONFIG += c++17
 
 SOURCES += main.cpp\
+    ajustarrojoverdeazul.cpp \
     ajustelineal.cpp \
     bajorrelieve.cpp \
     capturardevideo.cpp \
@@ -33,6 +34,7 @@ SOURCES += main.cpp\
     mediadevideo.cpp
 
 HEADERS  += mainwindow.h \
+    ajustarrojoverdeazul.h \
     ajustelineal.h \
     bajorrelieve.h \
     capturardevideo.h \
@@ -50,6 +52,7 @@ HEADERS  += mainwindow.h \
     mediadevideo.h
 
 FORMS    += mainwindow.ui \
+    ajustarrojoverdeazul.ui \
     ajustelineal.ui \
     bajorrelieve.ui \
     capturardevideo.ui \

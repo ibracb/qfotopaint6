@@ -12,6 +12,7 @@
 using namespace cv;
 
 #include "acercade.h"
+#include "ajustarrojoverdeazul.h"
 #include "brillocontraste.h"
 #include "dialognueva.h"
 #include "imagenes.h"
@@ -278,6 +279,14 @@ void MainWindow::on_actionBrillo_contraste_triggered()
     if (foto_activa() != -1) {
         brillocontraste bc(foto_activa(), this);
         bc.exec();
+    }
+}
+
+void MainWindow::on_actionAjustar_rojo_verde_azul_triggered()
+{
+    if (foto_activa() != -1) {
+        AjustarRojoVerdeAzul ar(foto_activa(), this);
+        ar.exec();
     }
 }
 
@@ -560,5 +569,33 @@ void MainWindow::on_actionVer_informaci_n_triggered()
     if (fa != -1)
         QMessageBox::information(this, "Información de la imagen",
                                  QString::fromStdString(informacion_imagen(fa)));
+}
+
+
+void MainWindow::on_actionSuavizado_gaussiana_triggered()
+{
+    tipo_suavizado= 1;
+    herr_actual= HER_SUAVIZADO;
+    ui->actionSuavizado_gaussiana->setChecked(true);
+    ui->actionSuavizado_media->setChecked(false);
+    ui->toolButton_10->setChecked(true);
+    ui->toolButton_10->setToolTip("Suavizado: gaussiana");
+}
+
+
+void MainWindow::on_actionSuavizado_media_triggered()
+{
+    tipo_suavizado= 2;
+    herr_actual= HER_SUAVIZADO;
+    ui->actionSuavizado_media->setChecked(true);
+    ui->actionSuavizado_gaussiana->setChecked(false);
+    ui->toolButton_10->setChecked(true);
+    ui->toolButton_10->setToolTip("Suavizado: media");
+}
+
+
+void MainWindow::on_toolButton_10_clicked()
+{
+    herr_actual= HER_SUAVIZADO;
 }
 

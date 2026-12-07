@@ -33,6 +33,7 @@ private slots:
     void on_actionMedia_triggered();
     void on_actionGausiano_triggered();
     void on_actionBrillo_contraste_triggered();
+    void on_actionAjustar_rojo_verde_azul_triggered();
     void on_actionRotar_91_triggered();
     void on_actionRotar_180_triggered();
     void on_actionRotar_90_triggered();
@@ -83,6 +84,9 @@ private slots:
     void on_actionSuavizado_temporal_triggered();
     void on_actionNueva_desde_el_portapapeles_triggered();
     void on_actionVer_informaci_n_triggered();
+    void on_actionSuavizado_gaussiana_triggered();
+    void on_actionSuavizado_media_triggered();
+    void on_toolButton_10_clicked();
 };
 
 extern MainWindow *w;
