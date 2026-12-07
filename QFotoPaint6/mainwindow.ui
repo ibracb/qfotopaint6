@@ -493,7 +493,7 @@ p, li { white-space: pre-wrap; }
      <x>0</x>
      <y>0</y>
      <width>600</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuArchivo">
@@ -596,6 +596,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="menuSuavizado"/>
     <addaction name="actionBajorrelieve"/>
     <addaction name="actionPinchar_Estirar"/>
+    <addaction name="actionTexto_con_sombra"/>
    </widget>
    <widget class="QMenu" name="menuV_deo">
     <property name="title">
@@ -606,6 +607,7 @@ p, li { white-space: pre-wrap; }
       <string>Imagen a vídeo</string>
      </property>
      <addaction name="actionRotar_imagen"/>
+     <addaction name="actionTransicion_entre_imagenes"/>
     </widget>
     <widget class="QMenu" name="menuV_deo_a_imagen">
      <property name="title">
@@ -886,6 +888,16 @@ p, li { white-space: pre-wrap; }
   <action name="actionVer_informaci_n">
    <property name="text">
     <string>Ver información</string>
+   </property>
+  </action>
+  <action name="actionTransicion_entre_imagenes">
+   <property name="text">
+    <string>Transición entre imágenes</string>
+   </property>
+  </action>
+  <action name="actionTexto_con_sombra">
+   <property name="text">
+    <string>Texto con Sombra</string>
    </property>
   </action>
  </widget>

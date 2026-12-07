@@ -87,6 +87,10 @@ private slots:
     void on_actionSuavizado_gaussiana_triggered();
     void on_actionSuavizado_media_triggered();
     void on_toolButton_10_clicked();
+    // Se ejecuta al seleccionar la transición de imágenes desde el menú Vídeo.
+    void on_actionTransicion_entre_imagenes_triggered();
+    // Abre el diálogo para añadir texto con sombra.
+    void on_actionTexto_con_sombra_triggered();
 };
 
 extern MainWindow *w;

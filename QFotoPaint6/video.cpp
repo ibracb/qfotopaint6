@@ -3,6 +3,7 @@
 #include "video.h"
 #include <math.h>
 #include "QMessageBox"
+#include <cmath>
 
 ///////////////////////////////////////////////////////////////////
 /////////  VARIABLES GLOBALES PRIVADAS               //////////////
@@ -214,5 +215,158 @@ void suavizado_temporal(string nombre){
     destroyWindow("Pulse una tecla");
     wri.release();
 }
+bool generar_transicion_video(
+    int fotoInicial,
+    int fotoFinal,
+    const string &nombre,
+    int nframes,
+    double fps,
+    int tipo,
+    bool previsualizar)
+{
+    // Comprobamos que los índices estén dentro del array foto.
+    if (fotoInicial < 0 || fotoInicial >= MAX_VENTANAS ||
+        fotoFinal < 0 || fotoFinal >= MAX_VENTANAS)
+        return false;
 
+    // Comprobamos que ambas imágenes sigan abiertas.
+    if (!foto[fotoInicial].usada || !foto[fotoFinal].usada)
+        return false;
+
+    // Comprobamos los parámetros básicos del vídeo.
+    if (nombre.empty() || nframes < 2 || fps <= 0 ||
+        (tipo != 0 && tipo != 1))
+        return false;
+
+    // Copiamos las imágenes para no modificar las originales.
+    Mat primera = foto[fotoInicial].img.clone();
+    Mat segunda = foto[fotoFinal].img.clone();
+
+    // Comprobamos que las imágenes contienen píxeles.
+    if (primera.empty() || segunda.empty())
+        return false;
+
+    // Convertimos las imágenes en gris a tres canales BGR.
+    if (primera.channels() == 1)
+        cvtColor(primera, primera, COLOR_GRAY2BGR);
+
+    if (segunda.channels() == 1)
+        cvtColor(segunda, segunda, COLOR_GRAY2BGR);
+
+    // Si tienen transparencia, eliminamos el canal alfa.
+    if (primera.channels() == 4)
+        cvtColor(primera, primera, COLOR_BGRA2BGR);
+
+    if (segunda.channels() == 4)
+        cvtColor(segunda, segunda, COLOR_BGRA2BGR);
+
+    // Solo trabajamos con imágenes BGR de 8 bits.
+    if (primera.type() != CV_8UC3 ||
+        segunda.type() != CV_8UC3)
+        return false;
+
+    // Igualamos el tamaño de ambas imágenes.
+    // Usamos la primera imagen como referencia.
+    resize(segunda, segunda, primera.size());
+
+    // Elegimos el codec MJPG para escribir un archivo AVI.
+    int codec = VideoWriter::fourcc('M', 'J', 'P', 'G');
+
+    // Abrimos el archivo de vídeo con los parámetros indicados.
+    VideoWriter writer(
+        nombre,
+        codec,
+        fps,
+        primera.size(),
+        true
+        );
+
+    // Si el archivo no puede abrirse, cancelamos la operación.
+    if (!writer.isOpened())
+        return false;
+
+    // Preparamos una ventana de OpenCV si se solicita.
+    if (previsualizar)
+        namedWindow("Vista previa - Transicion", WINDOW_NORMAL);
+
+    // Recorremos todos los fotogramas que queremos generar.
+    for (int i = 0; i < nframes; i++)
+    {
+        // Calculamos el progreso entre 0 y 1.
+        // El denominador asegura que el último frame tenga t = 1.
+        double t = double(i) / (nframes - 1);
+
+        // Almacenamos cuánto debe verse la segunda imagen.
+        double alfa = t;
+
+        // Preparamos copias para las transformaciones geométricas.
+        Mat imagenA = primera.clone();
+        Mat imagenB = segunda.clone();
+
+        // Tipo 0: transición con zoom y mezcla alfa.
+        if (tipo == 0)
+        {
+            // Suavizamos la progresión de la mezcla.
+            alfa = t * t * (3.0 - 2.0 * t);
+
+            // La primera imagen aumenta progresivamente.
+            double zoomA = 1.0 + 0.18 * t;
+
+            // La segunda empieza ampliada y vuelve a su tamaño.
+            double zoomB = 1.0 + 0.18 * (1.0 - t);
+
+            // Calculamos el centro de las imágenes.
+            Point2f centro(
+                primera.cols / 2.0f,
+                primera.rows / 2.0f
+                );
+
+            // Obtenemos las matrices de transformación.
+            Mat matrizA = getRotationMatrix2D(centro, 0, zoomA);
+            Mat matrizB = getRotationMatrix2D(centro, 0, zoomB);
+
+            // Aplicamos el zoom sobre la primera imagen.
+            warpAffine(
+                primera, imagenA, matrizA, primera.size(),
+                INTER_LINEAR, BORDER_REFLECT101
+                );
+
+            // Aplicamos el zoom sobre la segunda imagen.
+            warpAffine(
+                segunda, imagenB, matrizB, segunda.size(),
+                INTER_LINEAR, BORDER_REFLECT101
+                );
+        }
+
+        // Creamos la imagen que contendrá el fotograma.
+        Mat resultado;
+
+        // Mezclamos ambas imágenes según el progreso.
+        addWeighted(
+            imagenA, 1.0 - alfa,
+            imagenB, alfa,
+            0.0, resultado
+            );
+
+        // Escribimos el fotograma en el archivo de vídeo.
+        writer.write(resultado);
+
+        // Mostramos el fotograma si está activada la vista previa.
+        if (previsualizar)
+        {
+            imshow("Vista previa - Transicion", resultado);
+            waitKey(1);
+        }
+    }
+
+    // Cerramos el archivo y liberamos el escritor.
+    writer.release();
+
+    // Cerramos la ventana de vista previa si fue creada.
+    if (previsualizar)
+        destroyWindow("Vista previa - Transicion");
+
+    // Indicamos que el procesamiento terminó correctamente.
+    return true;
+}
 //---------------------------------------------------------------------------

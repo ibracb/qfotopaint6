@@ -27,6 +27,8 @@ SOURCES += main.cpp\
     perspectiva.cpp \
     pincharestirar.cpp \
     suavizados.cpp \
+    textoconsombra.cpp \
+    transicionvideo.cpp \
     video.cpp \
     rotaravideo.cpp \
     mediaponderada.cpp \
@@ -45,6 +47,8 @@ HEADERS  += mainwindow.h \
     perspectiva.h \
     pincharestirar.h \
     suavizados.h \
+    textoconsombra.h \
+    transicionvideo.h \
     video.h \
     rotaravideo.h \
     mediaponderada.h \
@@ -65,7 +69,9 @@ FORMS    += mainwindow.ui \
     rotaravideo.ui \
     mediaponderada.ui \
     acercade.ui \
-    mediadevideo.ui
+    mediadevideo.ui \
+    textoconsombra.ui \
+    transicionvideo.ui
 
 INCLUDEPATH += "C:\OpenCV\OpenCV4.10.0G\include"
 

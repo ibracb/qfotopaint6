@@ -27,6 +27,8 @@ using namespace cv;
 #include "pincharestirar.h"
 #include "matsatlum.h"
 #include "perspectiva.h"
+#include "transicionvideo.h"
+#include "textoconsombra.h"
 
 QString FiltroImagen = "Todos los formatos (*.jpg *.jpeg *.jpe .jp2 *.tif *.tiff *.png *.gif *.bmp *.dib *.webp *.ppm);;Archivos JPG (*.jpg *.jpeg *.jpe);;Archivos TIF (*.tif *.tiff);;Archivos PNG (*.png);;Archivos WEBP (*.webp);;Archivos GIF (*.gif);;Archivos BMP (*.bmp *.dib);;Otros (*.*)";
 
@@ -599,3 +601,64 @@ void MainWindow::on_toolButton_10_clicked()
     herr_actual= HER_SUAVIZADO;
 }
 
+// Abre el diálogo de transición al pulsar la opción del menú
+void MainWindow::on_actionTransicion_entre_imagenes_triggered()
+{
+    // Necesitamos al menos dos imágenes abiertas para la transición
+    int abiertas = 0;
+
+    // Recorremos las posiciones donde se almacenan las imágenes
+    for (int i = 0; i < MAX_VENTANAS; i++)
+    {
+        // Solo contamos las posiciones que contienen una imagen
+        if (foto[i].usada)
+        {
+            abiertas++;
+        }
+    }
+
+    // Comprobamos que hay suficientes imágenes para continuar
+    if (abiertas < 2)
+    {
+        // Informamos al usuario si no hay dos imágenes abiertas
+        QMessageBox::warning(
+            this,
+            "Transición entre imágenes",
+            "Debes abrir al menos dos imágenes para generar una transición."
+            );
+
+        // Salimos de la función para no abrir el diálogo
+        return;
+    }
+
+    // Creamos el diálogo y asociamos la ventana principal como padre
+    TransicionVideo dialogo(this);
+
+    // Abrimos el diálogo de forma modal
+    dialogo.exec();
+}
+// Se ejecuta al seleccionar Texto con sombra en el menú Efectos
+void MainWindow::on_actionTexto_con_sombra_triggered()
+{
+    // Obtenemos la posición de la imagen activa
+    int fa = foto_activa();
+
+    // Si no hay ninguna imagen abierta, mostramos un aviso
+    if (fa == -1)
+    {
+        QMessageBox::warning(
+            this,
+            "Texto con sombra",
+            "Debes abrir una imagen antes de aplicar el efecto."
+            );
+
+        // Terminamos la función sin abrir el diálogo
+        return;
+    }
+
+    // Creamos el diálogo indicando qué imagen queremos editar
+    TextoConSombra dialogo(fa, this);
+
+    // Abrimos el diálogo de forma modal
+    dialogo.exec();
+}

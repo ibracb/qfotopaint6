@@ -37,5 +37,15 @@ void capturar_de_camara(int nres);
 
 void suavizado_temporal(string nombre);
 // Suavizado temporal
-
+// Genera un vídeo con una transición entre dos imágenes abiertas.
+// Devuelve true si el archivo se ha generado correctamente.
+bool generar_transicion_video(
+    int fotoInicial,
+    int fotoFinal,
+    const string &nombre,
+    int nframes,
+    double fps,
+    int tipo,
+    bool previsualizar
+    );
 #endif // VIDEO_H
