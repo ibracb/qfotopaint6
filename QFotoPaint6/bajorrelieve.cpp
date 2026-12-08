@@ -21,12 +21,12 @@ Bajorrelieve::~Bajorrelieve()
     delete ui;
 }
 
-void Bajorrelieve::actualizar()
+void Bajorrelieve::actualizar(bool guardar)
 {
     ver_bajorrelieve(nfoto, nres,
                      ui->horizontalSlider->value()/100.0,
                      ui->dial->value(),
-                     ui->spinBox->value(), ntextura);
+                     ui->spinBox->value(), ntextura, guardar);
 }
 
 void Bajorrelieve::on_horizontalSlider_valueChanged(int value)
@@ -75,7 +75,7 @@ void Bajorrelieve::on_spinBox_valueChanged(int arg1)
 
 void Bajorrelieve::on_Bajorrelieve_accepted()
 {
-    actualizar();
+    actualizar(true);
     destroyWindow("Bajorrelieve");
 }
 

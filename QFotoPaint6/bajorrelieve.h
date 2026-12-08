@@ -42,7 +42,7 @@ private:
     int nres;
     int ntextura;
 
-    void actualizar();
+    void actualizar(bool guardar=false);
 };
 
 #endif // BAJORRELIEVE_H
