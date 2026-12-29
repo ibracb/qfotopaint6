@@ -132,6 +132,11 @@ The main window contains the menus, a toolbar with the drawing tools, three slid
 - **University:** University of Murcia
 - **Year:** 2026-2027
 
+## Acknowledgments
+
+- The baseline software was provided by professor **Ginés García Mateos**.
+- The logotype was designed by **Antonio Martínez Marín** and **Adrián Pardo Egea**.
+
 ## Authors
 
 - **Ibrahim Cherif Barry** - [ibracb](https://github.com/ibracb)
