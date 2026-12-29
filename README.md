@@ -14,8 +14,8 @@ QFotoPaint6 is a desktop application for opening, creating, editing and saving i
 
 ```
 qfotopaint6/
-├── docs/                          # Additional documentation
 ├── QFotoPaint6/                   # Qt Creator project (source code)
+├── docs/                          # Additional documentation
 ├── .gitattributes                 # Git attributes configuration
 ├── .gitignore                     # Files and directories ignored by Git
 └── README.md                      # Main documentation
@@ -123,21 +123,16 @@ The main window contains the menus, a toolbar with the drawing tools, three slid
 ## Documentation
 
 - [Architecture](docs/01-architecture.md): module diagram and a class-by-class walkthrough.
-
 - [Design decisions](docs/02-design-decisions.md): the rationale behind the window model, the preview/commit pattern and the tool callbacks.
 
 ## Academic context
 
 - **Subject:** Computer Graphics
-
 - **Degree:** BSc in Computer Engineering
-
 - **University:** University of Murcia
-
 - **Year:** 2026-2027
 
 ## Authors
 
 - **Ibrahim Cherif Barry** - [ibracb](https://github.com/ibracb)
-
 - **Guillermo Cortés Delgado** - [guillecordel](https://github.com/guillecordel)
