@@ -1,9 +1,9 @@
 # QFotoPaint6
 
-> A Qt and OpenCV desktop application to create, edit and save images, and to generate and process video.
+> A desktop application to create, edit and save images, and to generate and process video.
 
-[![C++](https://img.shields.io/badge/C%2B%2B-00599C?logo=cplusplus&logoColor=white)](https://isocpp.org/)
-[![Qt](https://img.shields.io/badge/Qt-41CD52?logo=qt&logoColor=white)](https://www.qt.io/)
+[![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](https://isocpp.org/)
+[![Qt](https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white)](https://www.qt.io/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
 
 ## Overview
@@ -24,7 +24,7 @@ qfotopaint6/
 ## Requirements
 
 - [Qt Creator](https://www.qt.io/product/development-tools) with Qt 6 (developed with **Qt 6.11.2**).
-- **MinGW 64-bit** kit (GCC).
+- A C++ 17 compiler.
 - [OpenCV 4.10](https://opencv.org/): the include and library paths are configured in [`QFotoPaint6/QFotoPaint6.pro`](QFotoPaint6/QFotoPaint6.pro) and must point to your own OpenCV installation.
 
 ## Installation
