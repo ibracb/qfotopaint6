@@ -64,5 +64,3 @@ Not every dialog follows that lifecycle:
 - **`TextoConSombra`**: previews inside its own dialog widget and commits directly into the image with `copyTo()` + `modificada = true`.
 - **Video and camera dialogs**: `TransicionVideo` and `rotaravideo` write video files with `QFileDialog::getSaveFileName`, so there is nothing to roll back on `Cancel`; `mediadevideo` instead accumulates a camera average on a timer and stores it into a new image with `media_a_nueva()`.
 - **`DialogNueva` and `acercade`**: no preview at all, and they do not touch the callbacks.
-
-See [Design decisions](02-design-decisions.md) for the rationale behind these choices.
