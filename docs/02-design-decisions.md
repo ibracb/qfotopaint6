@@ -29,5 +29,3 @@
 - **Text encoding: UTF-8 for window names, Latin1 for file names**: window names are UTF-8 and file names are converted with `Lt1()`, while dialog output goes back through `QString::fromStdString`, so accents and the `ñ` are displayed correctly both in the OpenCV windows and in the Qt dialogs.
 
 - **Video generation as functions over the window array**: `rotar_video` works on the active image while `generar_transicion_video` takes the two images chosen in the combo boxes; both write the frames with `cv::VideoWriter` (frames and FPS taken from the spin boxes), optionally previewing the result, so the dialog stays free of OpenCV calls and the video logic remains in `video.cpp`.
-
-See [Architecture](01-architecture.md) for how these modules are wired together.
