@@ -23,15 +23,15 @@ qfotopaint6/
 
 ## Requirements
 
-- [Qt Creator](https://www.qt.io/product/development-tools) with Qt 6 (developed with **Qt 6.11.2**).
-- A C++ 17 compiler.
-- [OpenCV 4.10](https://opencv.org/): the include and library paths are configured in [`QFotoPaint6/QFotoPaint6.pro`](QFotoPaint6/QFotoPaint6.pro) and must point to your own OpenCV installation.
+- [Qt Creator](https://www.qt.io/development/download) with Qt 6 (developed with **Qt 6.11.2**).
+- A C++17 compiler.
+- [OpenCV 4.10](https://opencv.org/releases/): the include and library paths are configured in [`QFotoPaint6/QFotoPaint6.pro`](QFotoPaint6/QFotoPaint6.pro) and must point to your own OpenCV installation.
 
 ## Installation
 
 Clone the repository:
 
-```
+```shell
 git clone https://github.com/ibracb/qfotopaint6.git
 cd qfotopaint6
 ```
@@ -42,9 +42,9 @@ cd qfotopaint6
 
 2. Open the project file [`QFotoPaint6/QFotoPaint6.pro`](QFotoPaint6/QFotoPaint6.pro).
 
-3. Select the kit **Desktop Qt 6.11.2 MinGW 64-bit**.
+3. Select the kit (e.g. **Desktop Qt 6.11.2 MinGW 64-bit**).
 
-4. Build and run the project (Ctrl+R).
+4. Build and run the project (Ctrl+R in Windows).
 
 ## Usage
 
