@@ -113,7 +113,7 @@ The main window contains the menus, a toolbar with the drawing tools, three slid
 | `Vídeo a imagen` | `Imagen media...`: average image accumulated from the camera. |
 | `Vídeo a vídeo` | `Suavizado temporal...`: temporal smoothing of a video file. |
 
-### Typical flow example
+### Example workflow
 
 1. Run the application from Qt Creator and open an image with `Archivo > Abrir imagen...`.
 2. Adjust it with `Transformar > Brillo/Contraste/Gama...`, previewing the result live, and press `OK` to apply it (or `Cancel` to keep the original).
